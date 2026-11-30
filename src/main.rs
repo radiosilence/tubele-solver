@@ -405,3 +405,8 @@ fn openers(net: &Network) {
     let mean_all = scores.iter().map(|s| s.mean).sum::<f64>() / n as f64;
     println!("\na random opener averages {mean_all:.3} guesses");
 }
+
+/// mimalloc is faster than the system allocator (musl's especially) when
+/// threads allocate at once, and returns freed memory to the system.
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
