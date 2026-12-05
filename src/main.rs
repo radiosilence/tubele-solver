@@ -146,11 +146,11 @@ fn bench(net: &Network) {
 fn bench_run(net: &Network, game_length: impl Fn(usize) -> usize) {
     let mut histogram = [0usize; 21];
     let mut worst = Vec::new();
-    for answer in 0..net.len() {
+    for (answer, station) in net.stations.iter().enumerate() {
         let len = game_length(answer);
         histogram[len] += 1;
         if len > 6 {
-            worst.push(net.stations[answer].name.clone());
+            worst.push(station.name.clone());
         }
     }
     let total = net.len() as f64;
