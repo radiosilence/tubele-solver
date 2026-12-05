@@ -53,6 +53,9 @@ enum Command {
 }
 
 fn main() -> Result<()> {
+    rustls::crypto::aws_lc_rs::default_provider()
+        .install_default()
+        .expect("no other rustls crypto provider is installed");
     let cli = Cli::parse();
     if let Some(shell) = cli.completions {
         clap_complete::generate(
