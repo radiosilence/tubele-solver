@@ -1,9 +1,10 @@
 name: CI/CD
 
-# CI checks and builds every change. CD runs on main when Cargo.toml carries a
-# version that has no GitHub release yet: it publishes the release with the
-# binaries CI built, then rewrites the formula in radiosilence/homebrew-tap.
-# A manual run on main retries a failed release.
+# CI checks every change and builds it on main; a pull request builds nothing.
+# CD runs on main when Cargo.toml carries a version that has no GitHub release
+# yet: it publishes the release with the binaries CI built, then rewrites the
+# formula in radiosilence/homebrew-tap. A manual run on main retries a failed
+# release.
 on:
   push:
     branches: [main]
@@ -72,11 +73,13 @@ jobs:
       # Offline tests only; the ignored ones play the live game.
       - run: cargo test --locked
 
-  # Static Linux binaries on every change; they are what a release attaches.
+  # Static Linux binaries on every push to main; they are what a release
+  # attaches.
   build-linux:
     name: Build ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     needs: changes
+    if: github.event_name != 'pull_request'
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -110,13 +113,15 @@ jobs:
           path: tubele-solver-${{ matrix.name }}.tar.gz
           retention-days: ${{ needs.changes.outputs.release == 'true' && 90 || 7 }}
 
-  # Built on every change, since macOS is the main platform. Not notarised:
-  # Homebrew and mise download without the quarantine flag, so Gatekeeper
-  # never checks the binary, and the linker already ad-hoc signs it for arm64.
+  # Built on every push to main, never on a pull request, since macOS runners
+  # are scarce. Not notarised: Homebrew and mise download without the
+  # quarantine flag, so Gatekeeper never checks the binary, and the linker
+  # already ad-hoc signs it for arm64.
   build-macos:
     name: Build macos-arm64
     runs-on: macos-latest
     needs: changes
+    if: github.event_name != 'pull_request'
     timeout-minutes: 30
     env:
       TARGET: aarch64-apple-darwin
