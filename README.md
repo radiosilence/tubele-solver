@@ -8,7 +8,7 @@ guess returns what the game shows a player, and the solver keeps only the statio
 every clue so far.
 
 A long-form, interactive account of the method and results, including a comparison with players'
-results, is at [radiosilence.github.io/tubele-solver](https://radiosilence.github.io/tubele-solver/).
+results, is at [tubele-solver.radiosilence.dev](https://tubele-solver.radiosilence.dev/).
 Its figures are computed by `docs/build` from `data/network.json`.
 
 ## Install
