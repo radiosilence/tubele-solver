@@ -9,8 +9,8 @@ const rawHead = fs.readFileSync(path.join(__dirname, 'head.part'), 'utf8');
 // a hash of the card's tags and image: a changed card is a new URL to them.
 const card = crypto.createHash('sha256').update(rawHead).update(fs.readFileSync(path.join(dir, 'og.png'))).digest('hex').slice(0, 10);
 const head = rawHead
-  .replaceAll('tubele-solver/og.png"', `tubele-solver/og.png?v=${card}"`)
-  .replace('property="og:url" content="https://radiosilence.github.io/tubele-solver/"', `property="og:url" content="https://radiosilence.github.io/tubele-solver/?v=${card}"`)
+  .replaceAll('radiosilence.dev/og.png"', `radiosilence.dev/og.png?v=${card}"`)
+  .replace('property="og:url" content="https://tubele-solver.radiosilence.dev/"', `property="og:url" content="https://tubele-solver.radiosilence.dev/?v=${card}"`)
   .replace('</style>', fs.readFileSync(path.join(__dirname, 'extra.css'), 'utf8') + '</style>');
 const body = fs.readFileSync(path.join(__dirname, 'body.html'), 'utf8');
 const fragment = head + '\n' + body;
