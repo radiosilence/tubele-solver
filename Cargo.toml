@@ -1,6 +1,6 @@
 [package]
 name = "tubele-solver"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Solves Tubele, the daily London station guessing game, by guessing and elimination on the TfL network"
 license = "MIT"
